@@ -11,13 +11,7 @@ import checkoutRoutes, { handleStripeWebhook } from './routes/checkout.js';
 const app = express();
 app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), handleStripeWebhook);
 app.use(helmet());
-app.use(cors({
-  origin: [
-    "https://twinrails.pages.dev",
-    "https://f2d123dc.twinrails.pages.dev"
-  ],
-  credentials: true
-}));
+app.use(cors());
 app.use(rateLimit({ windowMs: 60_000, limit: 120 }));
 app.use(express.json());
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
